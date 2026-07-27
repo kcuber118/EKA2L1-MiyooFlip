@@ -23,13 +23,14 @@ Mọi thứ khác có thể chậm, có thể thiếu — nhưng mục tiêu nà
 - ✓ Menu SDL2_ttf riêng per-target (`menu_<platform>.cpp`) cho UI lựa chọn game — existing
 - ✓ Launcher quét + hiển thị icon game (`launcher.cpp`) — existing
 - ✓ Tích hợp tùy chọn: netplay Bluetooth, UPnP, GDB stub, Discord RPC — existing (disabled trên Linux)
+- ✓ Thêm target build `R36S_DARKOS` vào CMake (4 file CMake), chọn EGL+GLESv2 (Trimui Brick pattern), `-march=armv8-a+crc -mtune=cortex-a53` — **Validated in Phase 1** (BUILD-03)
+- ✓ Tạo `main_r36s.cpp` + `menu_r36s.cpp` (stub khởi tạo, dựa trên pattern Trimui Brick vì gần phần cứng nhất) — **Validated in Phase 1** (BUILD-03)
+- ✓ Native build EKA2L1 trên R36S vật lý thành công: `native` + `menu` ELF aarch64 link full emulator stack, execute rc=0 — **Validated in Phase 1** (de-risk gate PASSED)
 
 ### Active
 
 <!-- Scope vòng này — port R36S dArkOS -->
 
-- [ ] Thêm target build `R36S_DARKOS` vào CMake, chọn đúng GLES libs (DRM/GBM hoặc EGL/GLESv2 tùy dArkOS)
-- [ ] Tạo `main_r36s.cpp` + `menu_r36s.cpp` (khởi tạo từ bản Trimui Brick vì gần phần cứng nhất)
 - [ ] Map input đầy đủ cho R36S (D-pad vật lý, joystick analog, nút ABXY/L/R/Start/Select) — không force-quit khi bấm phím chưa map
 - [ ] Hoạt động với màn hình 640×480 của R36S (xoay orientation đúng nếu cần, vì R36S là handheld dọc)
 - [ ] Âm thanh hoạt động trên R36S (alsa/PulseAudio của dArkOS)
@@ -100,8 +101,8 @@ Mọi thứ khác có thể chậm, có thể thiếu — nhưng mục tiêu nà
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| Thêm target `R36S_DARKOS` thứ 4 theo pattern (KHÔNG refactor gộp target chung) | Refactor đúng cần test trên cả 3 thiết bị vật lý mà không có; rủi ro phá build 3 target hiện có cao; lợi ích thấp cho mục tiêu R36S | — Pending |
-| Khởi tạo `main_r36s.cpp`/`menu_r36s.cpp` từ bản Trimui Brick (không phải Miyoo Flip) | Cùng SoC RK3326, cùng Mali-G31 DRM/GBM — gần nhất về phần cứng | — Pending |
+| Thêm target `R36S_DARKOS` thứ 4 theo pattern (KHÔNG refactor gộp target chung) | Refactor đúng cần test trên cả 3 thiết bị vật lý mà không có; rủi ro phá build 3 target hiện có cao; lợi ích thấp cho mục tiêu R36S | ✓ Resolved Phase 1 — target hoạt động, build PASS |
+| Khởi tạo `main_r36s.cpp`/`menu_r36s.cpp` từ bản Trimui Brick (không phải Miyoo Flip) | Cùng SoC RK3326, cùng Mali-G31 DRM/GBM — gần nhất về phần cứng | ✓ Resolved Phase 1 — EGL+GLESv2 pattern đã build/link thành công (stub) |
 | Xử lý duplicate code `main_*.cpp`/`menu_*.cpp` tách sang phase tech-debt riêng, không trộn vào port R36S | Trộn hai việc = khó review, khó rollback; flag đã có trong CONCERNS.md | — Pending |
 | Chỉ hỗ trợ dArkOS, không mở rộng ArkOS/ROCKNIX vòng này | Giữ scope nhỏ, ship được nhanh; mở rộng sau nếu cộng đồng cần | — Pending |
 | Build native trên R36S, không cross-compile vòng này | Người dùng có thiết bị, build native test chính xác hơn; cross-compile/CI để phase sau | — Pending |
@@ -124,4 +125,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-07-27 after initialization*
+*Last updated: 2026-07-28 — Phase 1 (build-environment) complete; de-risk gate passed (native build + native/menu binaries on R36S)*
