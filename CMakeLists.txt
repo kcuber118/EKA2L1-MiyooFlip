@@ -4,6 +4,10 @@ project (EKA2L1)
 
 message(STATUS "CMAKE_SYSTEM_NAME: ${CMAKE_SYSTEM_NAME}")
 
+if(R36S_DARKOS AND NOT DEFINED CUSTOM_LINK_PATH)
+    set(CUSTOM_LINK_PATH "/usr/lib/aarch64-linux-gnu" CACHE STRING "R36S library path")
+endif()
+
 if(NOT DEFINED CUSTOM_LINK_PATH)
     message(FATAL_ERROR  "先设置链接库路径CUSTOM_LINK_PATH.例如:/usr/lib/x86_64-linux-gnu")
     return()
