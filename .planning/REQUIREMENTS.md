@@ -77,29 +77,29 @@ Phases nào cover requirements nào. Cập nhật trong lúc tạo roadmap.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| BUILD-01 | (TBD by roadmap) | Pending |
-| BUILD-02 | (TBD by roadmap) | Pending |
-| BUILD-03 | (TBD by roadmap) | Pending |
-| PORT-01 | (TBD by roadmap) | Pending |
-| PORT-02 | (TBD by roadmap) | Pending |
-| PORT-03 | (TBD by roadmap) | Pending |
-| PORT-04 | (TBD by roadmap) | Pending |
-| DARKOS-01 | (TBD by roadmap) | Pending |
-| DARKOS-02 | (TBD by roadmap) | Pending |
-| DARKOS-03 | (TBD by roadmap) | Pending |
-| DARKOS-04 | (TBD by roadmap) | Pending |
-| DARKOS-05 | (TBD by roadmap) | Pending |
-| DARKOS-06 | (TBD by roadmap) | Pending |
-| VAL-01 | (TBD by roadmap) | Pending |
-| VAL-02 | (TBD by roadmap) | Pending |
-| REL-01 | (TBD by roadmap) | Pending |
-| REL-02 | (TBD by roadmap) | Pending |
-| REL-03 | (TBD by roadmap) | Pending |
+| BUILD-01 | Phase 1 — Build Environment | Pending |
+| BUILD-02 | Phase 1 — Build Environment | Pending |
+| BUILD-03 | Phase 1 — Build Environment | Pending |
+| PORT-01 | Phase 2 — Boot on R36S | Pending |
+| PORT-02 | Phase 2 — Boot on R36S | Pending |
+| PORT-03 | Phase 3 — Playable | Pending |
+| PORT-04 | Phase 2 — Boot on R36S | Pending |
+| DARKOS-01 | Phase 4 — dArkOS Integration | Pending |
+| DARKOS-02 | Phase 4 — dArkOS Integration | Pending |
+| DARKOS-03 | Phase 4 — dArkOS Integration | Pending |
+| DARKOS-04 | Phase 3 — Playable | Pending |
+| DARKOS-05 | Phase 3 — Playable | Pending |
+| DARKOS-06 | Phase 3 — Playable | Pending |
+| VAL-01 | Phase 5 — Validation | Pending |
+| VAL-02 | Phase 5 — Validation | Pending |
+| REL-01 | Phase 6 — Release | Pending |
+| REL-02 | Phase 6 — Release | Pending |
+| REL-03 | Phase 6 — Release | Pending |
 
 **Coverage:**
 - v1 requirements: 18 total
-- Mapped to phases: 0 (will be filled by roadmap)
-- Unmapped: 18 ⚠️ (will be resolved by roadmap creation)
+- Mapped to phases: 18 (100%)
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-07-27*
