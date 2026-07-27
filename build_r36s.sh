@@ -55,20 +55,52 @@ echo "LOG_FILE=$LOG_FILE"
 echo
 
 # ---------------------------------------------------------------------------
-# Step 1: Swap. Create a 4GB /swapfile if it is not already active.
+# Step 1: Swap. Ensure some swap is active so the link stage does not OOM
+# (threat T-01-09). The R36S ships with ~1GB RAM.
+#
+# Swap sources, in priority order:
+#   1. Any already-active swap (zram, swap partition, or an existing
+#      /swapfile) — if present, skip creation. dArkOS uses zram compressed
+#      swap because its btrfs root on kernel 4.4 cannot host swapfiles.
+#   2. Otherwise, try to create a 4GB /swapfile. On filesystems/kernels
+#      where swapfiles are unsupported (btrfs < kernel 5.0), this fails
+#      non-fatally — the script then errors out only if NO swap is active.
 # ---------------------------------------------------------------------------
 echo "=== Step 1: swap check ==="
-if ! swapon --show 2>/dev/null | grep -q '^/swapfile'; then
-    echo "/swapfile not active — creating a 4GB swapfile."
-    fallocate -l 4G /swapfile
-    chmod 600 /swapfile
-    mkswap /swapfile
-    swapon /swapfile
-    echo "Swap enabled."
+SWAP_ACTIVE="$(swapon --show --noheadings 2>/dev/null)"
+if [ -n "$SWAP_ACTIVE" ]; then
+    echo "Swap already active — skipping creation:"
+    swapon --show
+elif swapon /swapfile 2>/dev/null; then
+    echo "Existing /swapfile activated."
+    swapon --show
 else
-    echo "/swapfile already active — skipping creation."
+    echo "No swap active — attempting to create a 4GB /swapfile."
+    if fallocate -l 4G /swapfile 2>/dev/null \
+        && chmod 600 /swapfile \
+        && mkswap /swapfile >/dev/null 2>&1 \
+        && swapon /swapfile 2>/dev/null; then
+        echo "4GB /swapfile enabled."
+        swapon --show
+    else
+        # btrfs-on-old-kernel etc.: swapfile unsupported. As a last resort try
+        # zram (compressed RAM swap), the dArkOS default swap mechanism.
+        echo "swapfile creation failed — trying zram fallback."
+        sudo modprobe zram 2>/dev/null || true
+        if [ -e /dev/zram0 ] && \
+           echo 1536M > /sys/block/zram0/disksize 2>/dev/null && \
+           mkswap /dev/zram0 >/dev/null 2>&1 && \
+           swapon -p 100 /dev/zram0 2>/dev/null; then
+            echo "zram0 swap (1.5G) enabled as fallback."
+            swapon --show
+        fi
+    fi
 fi
-swapon --show
+# Fail hard ONLY if there is still no swap at all (the link stage would OOM).
+if ! swapon --show --noheadings 2>/dev/null | grep -q .; then
+    echo "ERROR: no swap could be activated — build will OOM. Aborting." >&2
+    exit 1
+fi
 echo
 
 # ---------------------------------------------------------------------------
