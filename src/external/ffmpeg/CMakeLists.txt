@@ -33,7 +33,7 @@ elseif (APPLE)
 		"${CMAKE_CURRENT_SOURCE_DIR}/macos/x86_64/lib/libswresample.a"
 		"z")
 elseif(LINUX_SDL2)
-	if (TRIMUI_BRICK OR MIYOO_FLIP)
+		if (TRIMUI_BRICK OR MIYOO_FLIP OR R36S_DARKOS)
 		target_link_libraries(${FFMPEG_CORE_NAME} INTERFACE
 		"${CMAKE_CURRENT_SOURCE_DIR}/linux/aarch64/lib/libavformat.a"
 		"${CMAKE_CURRENT_SOURCE_DIR}/linux/aarch64/lib/libavcodec.a"

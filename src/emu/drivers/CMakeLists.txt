@@ -136,6 +136,11 @@ elseif(LINUX_SDL2)
             src/graphics/backend/context_egl_trimuiBrick.cpp
             src/graphics/backend/context_egl.h
         )
+    elseif(R36S_DARKOS)
+        target_sources(drivers PRIVATE
+            src/graphics/backend/context_egl_trimuiBrick.cpp
+            src/graphics/backend/context_egl.h
+        )
     elseif(MIYOO_FLIP)
         target_sources(drivers PRIVATE
             src/graphics/backend/context_egl.cpp

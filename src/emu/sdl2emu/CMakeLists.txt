@@ -10,10 +10,18 @@ elseif(MIYOO_FLIP)
         set(MAIN_SRC "main_mflip.cpp")
         set(MENU_SRC "menu_mflip.cpp")
         set(GLES2_LIB "mali" "drm")
+elseif(R36S_DARKOS)
+        set(MAIN_SRC "main_r36s.cpp")
+        set(MENU_SRC "menu_r36s.cpp")
+        set(GLES2_LIB "EGL" "GLESv2")
 else()
         set(MAIN_SRC "main_ubuntu.cpp")
         set(MENU_SRC "menu_ubuntu.cpp")
         set(GLES2_LIB "EGL" "GLESv2")
+endif()
+
+if(R36S_DARKOS)
+        add_compile_definitions(SDL_VIDEODRIVER=kmsdrm)
 endif()
 
 add_library(native-lib STATIC
