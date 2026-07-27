@@ -9,9 +9,9 @@ Requirements cho bản phát hành R36S dArkOS. Mỗi requirement maps vào đú
 
 ### BUILD — Môi trường build native R36S
 
-- [ ] **BUILD-01**: Trên R36S dArkOS, setup được môi trường build native — tạo 4GB swap file (`/swapfile`), cài `build-essential`, `cmake`, `libsdl2-dev`, `libsdl2-ttf-dev`, `libgles2-mesa-dev`, `libegl1-mesa-dev`, `libdrm-dev`, `libgbm-dev`, `libsqlite3-dev`, `libyaml-cpp-dev` qua `apt`, verify `g++ --version` báo ≥ 12 (dArkOS Trixie có GCC 14.2)
-- [ ] **BUILD-02**: Pre-build FFmpeg submodule cho aarch64 trên R36S (per CONCERNS.md — FFmpeg yêu cầu manual pre-build), và sửa hardcoded `/usr/lib-flip` `CUSTOM_LINK_PATH` thành path đúng cho R36S (hoặc tham số hóa)
-- [ ] **BUILD-03**: Thêm target `R36S_DARKOS` vào `src/emu/sdl2emu/CMakeLists.txt` — chọn `main_r36s.cpp`/`menu_r36s.cpp`, link `EGL`+`GLESv2` (Trimui Brick pattern, NOT `mali`+`drm`), set `-march=armv8-a+crc -mtune=cortex-a53` compile flags, build thành công `native` + `menu` binary trên R36S
+- [x] **BUILD-01**: Trên R36S dArkOS, setup được môi trường build native — tạo 4GB swap file (`/swapfile`), cài `build-essential`, `cmake`, `libsdl2-dev`, `libsdl2-ttf-dev`, `libgles2-mesa-dev`, `libegl1-mesa-dev`, `libdrm-dev`, `libgbm-dev`, `libsqlite3-dev`, `libyaml-cpp-dev` qua `apt`, verify `g++ --version` báo ≥ 12 (dArkOS Trixie có GCC 14.2)
+- [x] **BUILD-02**: Pre-build FFmpeg submodule cho aarch64 trên R36S (per CONCERNS.md — FFmpeg yêu cầu manual pre-build), và sửa hardcoded `/usr/lib-flip` `CUSTOM_LINK_PATH` thành path đúng cho R36S (hoặc tham số hóa)
+- [x] **BUILD-03**: Thêm target `R36S_DARKOS` vào `src/emu/sdl2emu/CMakeLists.txt` — chọn `main_r36s.cpp`/`menu_r36s.cpp`, link `EGL`+`GLESv2` (Trimui Brick pattern, NOT `mali`+`drm`), set `-march=armv8-a+crc -mtune=cortex-a53` compile flags, build thành công `native` + `menu` binary trên R36S
 
 ### PORT — Port code sang R36S
 
@@ -77,9 +77,9 @@ Phases nào cover requirements nào. Cập nhật trong lúc tạo roadmap.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| BUILD-01 | Phase 1 — Build Environment | Pending |
-| BUILD-02 | Phase 1 — Build Environment | Pending |
-| BUILD-03 | Phase 1 — Build Environment | Pending |
+| BUILD-01 | Phase 1 — Build Environment | Complete |
+| BUILD-02 | Phase 1 — Build Environment | Complete |
+| BUILD-03 | Phase 1 — Build Environment | Complete |
 | PORT-01 | Phase 2 — Boot on R36S | Pending |
 | PORT-02 | Phase 2 — Boot on R36S | Pending |
 | PORT-03 | Phase 3 — Playable | Pending |
@@ -97,6 +97,7 @@ Phases nào cover requirements nào. Cập nhật trong lúc tạo roadmap.
 | REL-03 | Phase 6 — Release | Pending |
 
 **Coverage:**
+
 - v1 requirements: 18 total
 - Mapped to phases: 18 (100%)
 - Unmapped: 0
