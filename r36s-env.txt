@@ -1,0 +1,43 @@
+--- OS Release ---
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+NAME="Debian GNU/Linux"
+VERSION_ID="13"
+VERSION="13 (trixie)"
+VERSION_CODENAME=trixie
+DEBIAN_VERSION_FULL=13.3
+ID=debian
+HOME_URL="https://www.debian.org/"
+SUPPORT_URL="https://www.debian.org/support"
+BUG_REPORT_URL="https://bugs.debian.org/"
+
+--- Memory ---
+               total        used        free      shared  buff/cache   available
+Mem:           895Mi       241Mi        22Mi        13Mi       659Mi       653Mi
+Swap:          1.5Gi          0B       1.5Gi
+
+--- Disk ---
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mmcblk0p2   11G  5.4G  4.4G  56% /
+
+--- Compiler ---
+g++ (Debian 14.2.0-19) 14.2.0
+Copyright (C) 2024 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+
+--- CMake ---
+cmake version 3.31.6
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+
+--- Swap ---
+NAME       TYPE      SIZE USED PRIO
+/dev/zram0 partition 1.5G   0B  100
+Swap mechanism: zram0 compressed swap (btrfs root fs + kernel 4.4.189 cannot host swapfiles)
+
+--- Kernel ---
+Linux darkosre-r36 4.4.189 #62 SMP Sat Dec 13 08:49:45 CST 2025 aarch64 GNU/Linux
+
+--- Timestamp ---
+2026-07-27T11:18:57-04:00
