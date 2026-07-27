@@ -26,4 +26,4 @@ cmake-build-*
 *.pdb
 *.ilk
 *.exp
-*.docx
+*.docx.DS_Store

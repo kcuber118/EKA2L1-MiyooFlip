@@ -25,12 +25,12 @@ This roadmap traces the journey from a brownfield emulator fork — already port
   2. A 4GB swap file is active and `cmake` + all dev libraries (`libsdl2-dev`, `libsdl2-ttf-dev`, `libgles2-mesa-dev`, `libegl1-mesa-dev`, `libdrm-dev`, `libgbm-dev`, `libsqlite3-dev`, `libyaml-cpp-dev`) install cleanly via `apt`.
   3. FFmpeg is hand-built for aarch64 and the hardcoded `/usr/lib-flip` path is fixed/parameterized so the link stage no longer fails late.
   4. `cmake -DR36S_DARKOS=ON` configures and builds `native` + `menu` binaries (stubbed `main_r36s.cpp`), using `EGL`+`GLESv2` (Trimui Brick pattern) with `-march=armv8-a+crc -mtune=cortex-a53`.
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] 01-01: Provision R36S — flash dArkOS, verify `g++`/`cmake`, apt-install dev deps, create 4GB swap, set up `tmux` build session (BUILD-01)
-- [ ] 01-02: Pre-build FFmpeg for aarch64, fix hardcoded `CUSTOM_LINK_PATH`, fetch submodules (BUILD-02)
-- [ ] 01-03: Add `R36S_DARKOS` CMake target (clone Trimui Brick flags, EGL+GLESv2, ARMv8-A tune), stub `main_r36s.cpp`, produce `native` + `menu` binaries (BUILD-03)
+- [ ] `01-01-PLAN.md` — Provision R36S: swap, apt dev packages, compiler verify, submodule init (BUILD-01)
+- [ ] `01-02-PLAN.md` — Create `linux_r36s-build.sh`, fix hardcoded `CUSTOM_LINK_PATH`, build FFmpeg aarch64 static libs on-device (BUILD-02)
+- [ ] `01-03-PLAN.md` — Add `R36S_DARKOS` CMake target (4 CMake files), stub `main_r36s.cpp`/`menu_r36s.cpp`, create `build_r36s.sh`, build and verify `native` + `menu` binaries (BUILD-03)
 
 ### Phase 2: Boot on R36S
 **Goal**: The R36S boots the emulator end-to-end — copy `main_trimuiBrick.cpp`/`menu_trimuiBrick.cpp` into R36S variants, force `SDL_VIDEODRIVER=kmsdrm`/`SDL_AUDIODRIVER=alsa`, fix the force-quit `default:` bug, lock the screen to 640×480. A user running `./native` sees the menu, can navigate it, and can launch a game (input/audio/orientation may still be imperfect).
